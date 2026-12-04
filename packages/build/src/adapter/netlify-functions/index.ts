@@ -11,7 +11,7 @@ export default function netlifyFunctionsBuildPlugin(
     ...buildPlugin({
       ssrTarget: 'node',
       ...{
-        entryContentBeforeHooks: [() => 'import { handle } from "hono/netlify"'],
+        entryContentBeforeHooks: [() => 'import { handle } from "@hono/netlify"'],
         entryContentAfterHooks: [() => 'export const config = { path: "/*", preferStatic: true }'],
         entryContentDefaultExportHook: (appName) => `export default handle(${appName})`,
       },

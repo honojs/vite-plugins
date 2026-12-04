@@ -28,6 +28,12 @@ Or you can install them with Bun.
 bun add -D vite @hono/vite-build
 ```
 
+The Bun adapter and the Netlify Functions adapter import from `@hono/bun` and `@hono/netlify`. Install the one for your adapter.
+
+```bash
+bun add @hono/bun
+```
+
 ### Settings
 
 Add `"type": "module"` to your package.json. Then, create `vite.config.ts` and edit it. The following is for Bun.
