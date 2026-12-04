@@ -1065,6 +1065,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@hono/bun@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "@hono/bun@npm:1.0.1"
+  peerDependencies:
+    hono: ">=4.13.9 || ^5.0.0-0"
+  checksum: 10c0/2749957612b5ea4775b679458f75cb654577ec4ade61630c687073f4ba9a4684c69c1aca1e868115ad4aaadf040a1de0b4299a1ccb721a30d8133dd2032ee0af
+  languageName: node
+  linkType: hard
+
 "@hono/eslint-config@npm:^1.0.1":
   version: 1.0.1
   resolution: "@hono/eslint-config@npm:1.0.1"
@@ -1085,6 +1094,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@hono/netlify@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@hono/netlify@npm:1.0.2"
+  peerDependencies:
+    hono: ">=4.13.9 || ^5.0.0-0"
+  checksum: 10c0/8a9bc0aa13b1ff1674528e19df4bfdc5c5ac13b7fd80c6df947a1b9139f92e34a76a3fd3478f4f8a4a3293b4398dce7addfefb3c682297c1dfba81a91421cf0e
+  languageName: node
+  linkType: hard
+
 "@hono/node-server@npm:^1.19.11":
   version: 1.19.11
   resolution: "@hono/node-server@npm:1.19.11"
@@ -1098,9 +1116,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@hono/vite-build@workspace:packages/build"
   dependencies:
+    "@hono/bun": "npm:^1.0.1"
+    "@hono/netlify": "npm:^1.0.2"
     "@hono/node-server": "npm:^1.19.11"
     "@types/node": "npm:^24.10.0"
-    hono: "npm:^4.6.12"
+    hono: "npm:^4.13.9"
     vite: "npm:^6.1.1"
     vitest: "npm:^2.1.1"
   peerDependencies:
@@ -3865,6 +3885,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"hono@npm:^4.13.9":
+  version: 4.13.23
+  resolution: "hono@npm:4.13.23"
+  checksum: 10c0/560fd07de058f96b3215db38dbd5849d3066782f45862b534c4396b68099ab496ed82cb6a0549d52110b8266206fef71119cdcaf302b67c2ccc9e31dca6beab7
+  languageName: node
+  linkType: hard
+
 "hono@npm:^4.2.7":
   version: 4.4.8
   resolution: "hono@npm:4.4.8"
@@ -3876,13 +3903,6 @@ __metadata:
   version: 4.4.11
   resolution: "hono@npm:4.4.11"
   checksum: 10c0/d18c07be51f14b069c9b0a71309dca4c571de3aaeef790abaf48265ad20a88c73d1837c4bbe12cf41328f8d827d071513a3486079ef9d28f5cad8da8a7a1682c
-  languageName: node
-  linkType: hard
-
-"hono@npm:^4.6.12":
-  version: 4.6.12
-  resolution: "hono@npm:4.6.12"
-  checksum: 10c0/34dbaf9ac7ed45c1f1ab8c13535077eed70621b3bb5a07d8ee1a13d7a5f362a748b5f119399292f5496d2db1e19be46c0e49683fd21224c0a57aec897edc42fe
   languageName: node
   linkType: hard
 
