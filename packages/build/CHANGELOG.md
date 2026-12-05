@@ -1,5 +1,13 @@
 # @hono/vite-build
 
+## 1.12.0
+
+### Minor Changes
+
+- [#376](https://github.com/honojs/vite-plugins/pull/376) [`0dbad49495c243f0e296db3da710b29ea1d59a39`](https://github.com/honojs/vite-plugins/commit/0dbad49495c243f0e296db3da710b29ea1d59a39) Thanks [@hono-kun](https://github.com/apps/hono-kun)! - feat(build): use `@hono/bun` and `@hono/netlify` in the Bun and Netlify Functions adapters
+
+  The built entry imports `serveStatic` from `@hono/bun` and `handle` from `@hono/netlify` instead of `hono/bun` and `hono/netlify`, which are removed in Hono v5. Install the package for your adapter. Both packages work with `hono` 4.13.9 or later.
+
 ## 1.11.0
 
 ### Minor Changes
