@@ -28,7 +28,7 @@ Or you can install them with Bun.
 bun add -D vite @hono/vite-build
 ```
 
-The Bun adapter and the Netlify Functions adapter import from `@hono/bun` and `@hono/netlify`. Install the one for your adapter.
+The Bun, Deno, and Netlify Functions adapters import from `@hono/bun`, `@hono/deno`, and `@hono/netlify`. Install the one for your adapter.
 
 ```bash
 bun add @hono/bun
