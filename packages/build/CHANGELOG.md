@@ -1,5 +1,14 @@
 # @hono/vite-build
 
+## 1.13.0
+
+### Minor Changes
+
+- [#378](https://github.com/honojs/vite-plugins/pull/378) [`d7de4da1a0455244276d93ffa00f77e4b35cc9a9`](https://github.com/honojs/vite-plugins/commit/d7de4da1a0455244276d93ffa00f77e4b35cc9a9) Thanks [@hono-kun](https://github.com/apps/hono-kun)! - feat(build): use `@hono/deno` in the Deno adapter and `getRequestListener` in the Vercel adapter
+
+  - Deno: the built entry imports `serveStatic` from `@hono/deno` instead of `hono/deno`, which is removed in Hono v5. Install `@hono/deno`. It works with `hono` 4.13.9 or later.
+  - Vercel: the built entry uses `getRequestListener` from `@hono/node-server` instead of `handle` from `@hono/node-server/vercel`, which is removed in `@hono/node-server` v2. It works with both v1 and v2.
+
 ## 1.12.0
 
 ### Minor Changes
