@@ -31,9 +31,10 @@ const VIRTUAL_ENTRY_PREFIX = 'virtual:build-entry-module-vercel-'
 const functionEntryHooks = {
   entryContentAfterHooks: [
     // eslint-disable-next-line quotes
-    () => "import { handle } from '@hono/node-server/vercel'",
+    () => "import { getRequestListener } from '@hono/node-server'",
   ],
-  entryContentDefaultExportHook: (appName: string) => `export default handle(${appName})`,
+  entryContentDefaultExportHook: (appName: string) =>
+    `export default getRequestListener(${appName}.fetch)`,
 }
 
 const configWriteQueues = new Map<string, Promise<void>>()

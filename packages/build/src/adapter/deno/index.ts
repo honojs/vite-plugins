@@ -13,8 +13,8 @@ const denoBuildPlugin = (pluginOptions?: DenoBuildOptions): Plugin => {
       ...{
         entryContentBeforeHooks: [
           async (appName, options) => {
-            const preset = pluginOptions?.preset ?? 'hono'
-            let code = `import { serveStatic } from '${preset}/deno'\n`
+            // eslint-disable-next-line quotes
+            let code = "import { serveStatic } from '@hono/deno'\n"
             code += serveStaticHook(appName, {
               filePaths: options?.staticPaths,
               root: pluginOptions?.staticRoot,

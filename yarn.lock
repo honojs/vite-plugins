@@ -1074,6 +1074,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@hono/deno@npm:^1.0.3":
+  version: 1.0.3
+  resolution: "@hono/deno@npm:1.0.3"
+  peerDependencies:
+    hono: ">=4.13.9 || ^5.0.0-0"
+  checksum: 10c0/a070cd984d19a4c95271ace1bf8b7396cbdca6ea50815a4012d0d10ceb76f15c3e8c0135a033246a8f1a650411170de810b9be3a901521f3d742ab16454fc1d7
+  languageName: node
+  linkType: hard
+
 "@hono/eslint-config@npm:^1.0.1":
   version: 1.0.1
   resolution: "@hono/eslint-config@npm:1.0.1"
@@ -1117,6 +1126,7 @@ __metadata:
   resolution: "@hono/vite-build@workspace:packages/build"
   dependencies:
     "@hono/bun": "npm:^1.0.1"
+    "@hono/deno": "npm:^1.0.3"
     "@hono/netlify": "npm:^1.0.2"
     "@hono/node-server": "npm:^1.19.11"
     "@types/node": "npm:^24.10.0"
