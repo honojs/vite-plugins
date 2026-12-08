@@ -1,7 +1,7 @@
 {
   "name": "@hono/vite-build",
   "description": "Vite plugin to build your Hono app",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "types": "dist/index.d.mts",
   "module": "dist/index.mjs",
   "type": "module",
