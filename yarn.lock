@@ -1121,6 +1121,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@hono/node-server@npm:^1.19.11 || ^2.1.4":
+  version: 2.1.13
+  resolution: "@hono/node-server@npm:2.1.13"
+  peerDependencies:
+    hono: ^4 || ^5.0.0-0
+  checksum: 10c0/69fe8e106e42ab0094e6df8990ebc6a4c44cf2a5e17dd070abc92fc3d4859f25ceb71af82d3c7989bc7ab749169acbc0b57dbda91c6f0cc204a0ccb4c2ae90ae
+  languageName: node
+  linkType: hard
+
 "@hono/vite-build@workspace:packages/build":
   version: 0.0.0-use.local
   resolution: "@hono/vite-build@workspace:packages/build"
@@ -1155,10 +1164,10 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@hono/vite-dev-server@workspace:packages/dev-server"
   dependencies:
-    "@hono/node-server": "npm:^1.19.11"
+    "@hono/node-server": "npm:^1.19.11 || ^2.1.4"
     "@playwright/test": "npm:^1.58.0"
     "@types/node": "npm:^24.10.0"
-    hono: "npm:^4.4.11"
+    hono: "npm:^4.13.9"
     miniflare: "npm:^3.20240701.0"
     minimatch: "npm:^9.0.3"
     playwright: "npm:^1.58.0"
@@ -3906,13 +3915,6 @@ __metadata:
   version: 4.4.8
   resolution: "hono@npm:4.4.8"
   checksum: 10c0/35bef3e9ba51a17f730c31043c021833dd2737abc599e0d8754944d88362d086adc6e2ab308a045ffe9294e74906ad3255a2f0eb391f4e331bf5674ef9390ba3
-  languageName: node
-  linkType: hard
-
-"hono@npm:^4.4.11":
-  version: 4.4.11
-  resolution: "hono@npm:4.4.11"
-  checksum: 10c0/d18c07be51f14b069c9b0a71309dca4c571de3aaeef790abaf48265ad20a88c73d1837c4bbe12cf41328f8d827d071513a3486079ef9d28f5cad8da8a7a1682c
   languageName: node
   linkType: hard
 
