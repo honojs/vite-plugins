@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { cp, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { BuildOptions } from '../../base.js'
-import { defaultOptions } from '../../base.js'
+import { defaultOptions, getViteMajorVersion } from '../../base.js'
 import { getEntryContent } from '../../entry/index.js'
 import type { VercelBuildConfigV3, VercelNodejsServerlessFunctionConfig } from './types.js'
 
@@ -201,6 +201,9 @@ const vercelBuildPlugin = (pluginOptions?: VercelBuildOptions): Plugin => {
   return {
     name: '@hono/vite-build/vercel',
     apply: pluginOptions?.apply ?? defaultOptions.apply,
+    applyToEnvironment(environment) {
+      return environment.name === 'ssr'
+    },
     resolveId(id) {
       if (id === virtualEntryId) {
         return resolvedVirtualEntryId
@@ -227,35 +230,58 @@ const vercelBuildPlugin = (pluginOptions?: VercelBuildOptions): Plugin => {
     configResolved: (resolvedConfig: ResolvedConfig) => {
       config = resolvedConfig
     },
-    config: async (): Promise<UserConfig> => {
-      return {
-        ssr: {
-          external: pluginOptions?.external ?? defaultOptions.external,
-          noExternal: true,
-          target: 'node',
-        },
-        build: {
-          outDir: '.vercel/output',
-          emptyOutDir: pluginOptions?.emptyOutDir ?? defaultOptions.emptyOutDir,
-          minify: pluginOptions?.minify ?? defaultOptions.minify,
-          ssr: true,
-          rollupOptions: {
-            external: [...builtinModules, /^node:/],
-            input: {
-              [functionName]: virtualEntryId,
-            },
-            output: {
-              entryFileNames: `functions/[name].func/${BUNDLE_NAME}`,
-            },
+    config: async function (this: { meta?: { viteVersion?: string } } | void): Promise<UserConfig> {
+      const ssrConfig = {
+        external: pluginOptions?.external ?? defaultOptions.external,
+        noExternal: true as const,
+        target: 'node' as const,
+      }
+      const ssrBuildConfig = {
+        outDir: '.vercel/output',
+        emptyOutDir: pluginOptions?.emptyOutDir ?? defaultOptions.emptyOutDir,
+        minify: pluginOptions?.minify ?? defaultOptions.minify,
+        ssr: true,
+        rollupOptions: {
+          external: [...builtinModules, /^node:/],
+          input: {
+            [functionName]: virtualEntryId,
+          },
+          output: {
+            entryFileNames: `functions/[name].func/${BUNDLE_NAME}`,
           },
         },
       }
+
+      if (getViteMajorVersion(this?.meta) >= 6) {
+        return {
+          ssr: ssrConfig,
+          build: {
+            ssr: true,
+          },
+          environments: {
+            client: {
+              build: {
+                ssr: false,
+              },
+            },
+            ssr: {
+              build: ssrBuildConfig,
+            },
+          },
+        }
+      }
+
+      return {
+        ssr: ssrConfig,
+        build: ssrBuildConfig,
+      }
     },
-    writeBundle: async () => {
-      const outputDir = resolve(config.root, config.build.outDir)
+    async writeBundle() {
+      const envConfig = this.environment?.config ?? config
+      const outputDir = resolve(envConfig.root, envConfig.build.outDir)
       const functionDir = resolve(outputDir, 'functions', `${functionName}.func`)
       const configPath = resolve(outputDir, 'config.json')
-      const publicDirPath = resolve(config.root, config.publicDir)
+      const publicDirPath = resolve(envConfig.root, envConfig.publicDir)
 
       const routesToAdd = getRoutesForFunction(functionName, pluginOptions?.vercel?.routes)
 
