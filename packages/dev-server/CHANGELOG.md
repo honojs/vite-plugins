@@ -1,5 +1,13 @@
 # @hono/vite-dev-server
 
+## 0.27.0
+
+### Minor Changes
+
+- [#385](https://github.com/honojs/vite-plugins/pull/385) [`4f5edb81de33c48ff856774f533b30c842cdf104`](https://github.com/honojs/vite-plugins/commit/4f5edb81de33c48ff856774f533b30c842cdf104) Thanks [@hono-kun](https://github.com/apps/hono-kun)! - feat(dev-server): support Hono 5
+
+  It now uses `@hono/node-server` v2, so it needs Node.js 22.12 or later and Hono 4.7 or later.
+
 ## 0.26.1
 
 ### Patch Changes
