@@ -46,7 +46,7 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.10.0",
-    "hono": "^4.4.11",
+    "hono": "^4.13.9",
     "miniflare": "^3.20240701.0",
     "playwright": "^1.66.1",
     "vite": "^6.1.1",
@@ -54,7 +54,7 @@
     "wrangler": "^3.63.1"
   },
   "peerDependencies": {
-    "hono": "*",
+    "hono": ">=4.7.0",
     "miniflare": "*",
     "wrangler": "*"
   },
@@ -70,10 +70,10 @@
     }
   },
   "engines": {
-    "node": ">=18.14.1"
+    "node": ">=22.12.0"
   },
   "dependencies": {
-    "@hono/node-server": "^1.19.11",
+    "@hono/node-server": "^2.2.0",
     "minimatch": "^9.0.3"
   }
 }
