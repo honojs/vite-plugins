@@ -1,3 +1,4 @@
+import { version as viteVersion } from 'vite'
 import type { ConfigEnv, Plugin, ResolvedConfig, UserConfig } from 'vite'
 import { builtinModules } from 'module'
 import { readdirSync } from 'node:fs'
@@ -51,6 +52,20 @@ export const defaultOptions: Required<
   ssrTarget: 'webworker',
 }
 
+type ConfigContext = {
+  meta?: {
+    viteVersion?: string
+  }
+}
+
+export const getViteMajorVersion = (meta?: ConfigContext['meta']): number => {
+  const version = meta?.viteVersion ?? viteVersion
+  if (!version) {
+    return 0
+  }
+  return Number.parseInt(version.split('.')[0], 10) || 0
+}
+
 const buildPlugin = (options: BuildOptions): Plugin => {
   const virtualEntryId = 'virtual:build-entry-module'
   const resolvedVirtualEntryId = '\0' + virtualEntryId
@@ -60,6 +75,9 @@ const buildPlugin = (options: BuildOptions): Plugin => {
 
   return {
     name: '@hono/vite-build',
+    applyToEnvironment(environment) {
+      return environment.name === 'ssr'
+    },
     configResolved: async (resolvedConfig) => {
       config = resolvedConfig
     },
@@ -70,17 +88,18 @@ const buildPlugin = (options: BuildOptions): Plugin => {
     },
     async load(id) {
       if (id === resolvedVirtualEntryId) {
-        const staticPaths: string[] = options.staticPaths ?? []
+        const envConfig = this.environment?.config ?? config
+        const staticPaths: string[] = [...(options.staticPaths ?? [])]
         const direntPaths = []
         // Separate try/catch blocks: if publicDir is missing, outDir must still be read
         try {
-          const publicDirPaths = readdirSync(resolve(config.root, config.publicDir), {
+          const publicDirPaths = readdirSync(resolve(envConfig.root, envConfig.publicDir), {
             withFileTypes: true,
           })
           direntPaths.push(...publicDirPaths)
         } catch {}
         try {
-          const buildOutDirPaths = readdirSync(resolve(config.root, config.build.outDir), {
+          const buildOutDirPaths = readdirSync(resolve(envConfig.root, envConfig.build.outDir), {
             withFileTypes: true,
           })
           direntPaths.push(...buildOutDirPaths)
@@ -113,30 +132,53 @@ const buildPlugin = (options: BuildOptions): Plugin => {
       }
     },
     apply: options?.apply ?? defaultOptions.apply,
-    config: async (): Promise<UserConfig> => {
-      return {
-        ssr: {
-          external: options?.external ?? defaultOptions.external,
-          noExternal: true,
-          target: options?.ssrTarget ?? defaultOptions.ssrTarget,
-        },
-        build: {
-          outDir: options?.outputDir ?? defaultOptions.outputDir,
-          emptyOutDir: options?.emptyOutDir ?? defaultOptions.emptyOutDir,
-          minify: options?.minify ?? defaultOptions.minify,
-          ssr: true,
-          rollupOptions: {
-            external: [
-              ...builtinModules,
-              /^node:/,
-              ...(options?.external ?? defaultOptions.external),
-            ],
-            input: virtualEntryId,
-            output: {
-              entryFileNames: output,
-            },
+    config: async function (this: ConfigContext | void): Promise<UserConfig> {
+      const ssrConfig = {
+        external: options?.external ?? defaultOptions.external,
+        noExternal: true as const,
+        target: options?.ssrTarget ?? defaultOptions.ssrTarget,
+      }
+      const ssrBuildConfig = {
+        outDir: options?.outputDir ?? defaultOptions.outputDir,
+        emptyOutDir: options?.emptyOutDir ?? defaultOptions.emptyOutDir,
+        minify: options?.minify ?? defaultOptions.minify,
+        ssr: true,
+        rollupOptions: {
+          external: [
+            ...builtinModules,
+            /^node:/,
+            ...(options?.external ?? defaultOptions.external),
+          ],
+          input: virtualEntryId,
+          output: {
+            entryFileNames: output,
           },
         },
+      }
+
+      if (getViteMajorVersion(this?.meta) >= 6) {
+        return {
+          ssr: ssrConfig,
+          build: {
+            ...(options?.outputDir ? { outDir: options.outputDir } : {}),
+            ssr: true,
+          },
+          environments: {
+            client: {
+              build: {
+                ssr: false,
+              },
+            },
+            ssr: {
+              build: ssrBuildConfig,
+            },
+          },
+        }
+      }
+
+      return {
+        ssr: ssrConfig,
+        build: ssrBuildConfig,
       }
     },
   }

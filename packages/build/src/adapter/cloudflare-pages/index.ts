@@ -13,24 +13,30 @@ type StaticRoutes = { version: number; include: string[]; exclude: string[] }
 
 const cloudflarePagesBuildPlugin = (pluginOptions?: CloudflarePagesBuildOptions): Plugin => {
   let config: ResolvedConfig
-  const staticPaths: string[] = []
+  const base = buildPlugin({
+    ...pluginOptions,
+    output: WORKER_JS_NAME,
+  })
 
   return {
-    ...buildPlugin({
-      ...pluginOptions,
-      output: WORKER_JS_NAME,
-    }),
+    ...base,
     configResolved: async (resolvedConfig) => {
       config = resolvedConfig
+      if (typeof base.configResolved === 'function') {
+        await base.configResolved.call(undefined as never, resolvedConfig)
+      }
     },
-    writeBundle: async () => {
-      const paths = await readdir(resolve(config.root, config.build.outDir), {
+    async writeBundle() {
+      const envConfig = this.environment?.config ?? config
+      const outDir = resolve(envConfig.root, envConfig.build.outDir)
+      const paths = await readdir(outDir, {
         withFileTypes: true,
       })
       // If _routes.json already exists, don't create it
       if (paths.some((p) => p.name === ROUTES_JSON_NAME)) {
         return
       } else {
+        const staticPaths: string[] = []
         paths.forEach((p) => {
           if (p.isDirectory()) {
             staticPaths.push(`/${p.name}/*`)
@@ -46,12 +52,12 @@ const cloudflarePagesBuildPlugin = (pluginOptions?: CloudflarePagesBuildOptions)
           include: ['/*'],
           exclude: staticPaths,
         }
-        const path = resolve(
-          config.root,
+        const routesPath = resolve(
+          envConfig.root,
           pluginOptions?.outputDir ?? defaultOptions.outputDir,
           '_routes.json'
         )
-        await writeFile(path, JSON.stringify(staticRoutes))
+        await writeFile(routesPath, JSON.stringify(staticRoutes))
       }
     },
     name: '@hono/vite-build/cloudflare-pages',
