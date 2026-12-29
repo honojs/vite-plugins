@@ -1,0 +1,10 @@
+{
+  "type": "module",
+  "imports": {
+    "#runtime": {
+      "worker": "./src/worker.ts",
+      "browser": "./src/browser.ts",
+      "default": "./src/default.ts"
+    }
+  }
+}
