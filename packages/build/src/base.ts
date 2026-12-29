@@ -113,6 +113,18 @@ const buildPlugin = (options: BuildOptions): Plugin => {
       }
     },
     apply: options?.apply ?? defaultOptions.apply,
+    configEnvironment: {
+      // Framework plugins extend Vite's default conditions in this hook, so ours has to run first
+      order: 'pre',
+      handler: (_name, environment, { isSsrTargetWebworker }) => {
+        if (isSsrTargetWebworker && !environment.resolve?.conditions) {
+          // Vite's defaults for this target, plus `worker`
+          return {
+            resolve: { conditions: ['worker', 'module', 'browser', 'development|production'] },
+          }
+        }
+      },
+    },
     config: async (): Promise<UserConfig> => {
       return {
         ssr: {

@@ -1,5 +1,7 @@
-import { build } from 'vite'
+import { build, defaultClientConditions } from 'vite'
+import type { Plugin, UserConfig } from 'vite'
 import { existsSync, readFileSync, rmSync } from 'node:fs'
+import type { BuildOptions } from '../src/base'
 import buildPlugin from '../src/base'
 
 const cases = [
@@ -106,5 +108,50 @@ describe('Build Plugin - external option', () => {
 
     const outputContent = readFileSync(outputFile, 'utf-8')
     expect(outputContent).toContain('@hono/node-server')
+  })
+})
+
+describe('Build Plugin - package conditions', () => {
+  const testDir = './test/mocks/app-conditions'
+
+  // Fills in the default conditions like `@sveltejs/vite-plugin-svelte`
+  const frameworkPlugin: Plugin = {
+    name: 'framework',
+    configEnvironment(_name, config) {
+      config.resolve ??= {}
+      config.resolve.conditions ??= [...defaultClientConditions]
+    },
+  }
+
+  const cases: { name: string; entry: string; config?: UserConfig; options?: BuildOptions }[] = [
+    { name: 'webworker target', entry: 'worker' },
+    {
+      name: 'webworker target and framework plugin',
+      entry: 'worker',
+      config: { plugins: [frameworkPlugin] },
+    },
+    {
+      name: 'conditions in the Vite config',
+      entry: 'browser',
+      config: { ssr: { resolve: { conditions: ['browser'] } } },
+    },
+    { name: 'node target', entry: 'default', options: { ssrTarget: 'node' } },
+  ]
+
+  afterEach(() => {
+    rmSync(`${testDir}/dist`, { recursive: true, force: true })
+  })
+
+  it.each(cases)('Should use the $entry entry - $name', async ({ entry, config, options }) => {
+    await build({
+      ...config,
+      root: testDir,
+      plugins: [
+        ...(config?.plugins ?? []),
+        buildPlugin({ entry: './src/server.ts', minify: false, ...options }),
+      ],
+    })
+
+    expect(readFileSync(`${testDir}/dist/index.js`, 'utf-8')).toContain(`${entry} entry`)
   })
 })
